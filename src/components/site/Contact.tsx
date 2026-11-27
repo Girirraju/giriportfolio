@@ -1,152 +1,8 @@
-import { useState } from "react";
-import { Check, Code2, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import { Kicker, Marquee, Reveal } from "./primitives";
+import { Code2, Github, Linkedin, Mail, Phone } from "lucide-react";
+import { Asterisk, Marquee, Reveal, Sparkle } from "./primitives";
 import { profile } from "./data";
-import { submitContact, type ContactSubmission } from "@/lib/api/contact.functions";
-
-const subjects: ContactSubmission["subject"][] = [
-  "Collaboration",
-  "Internship",
-  "Project",
-  "Other",
-];
-
-const inputCls =
-  "w-full rounded-sm border-2 border-outline bg-ink px-4 py-3 font-body text-[15px] text-paper placeholder:text-outline-strong focus:border-lime focus:outline-none";
-
-function ContactForm() {
-  const [form, setForm] = useState<ContactSubmission>({
-    name: "",
-    email: "",
-    subject: "Collaboration",
-    message: "",
-  });
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [ref, setRef] = useState<string | null>(null);
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setState("sending");
-    try {
-      const res = await submitContact({ data: form });
-      setRef(res.referenceId);
-      setState("sent");
-      setForm({ name: "", email: "", subject: "Collaboration", message: "" });
-    } catch (err) {
-      console.error(err);
-      setState("error");
-    }
-  }
-
-  if (state === "sent") {
-    return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 rounded-sm border-2 border-lime bg-surface-container p-10 text-center">
-        <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-lime text-ink">
-          <Check className="h-7 w-7" />
-        </span>
-        <h3 className="font-display text-4xl uppercase">Message received</h3>
-        <p className="max-w-sm text-muted-ink">Thanks — I'll get back to you within a day.</p>
-        {ref ? (
-          <span className="font-label text-[11px] uppercase text-lime">Ref: {ref}</span>
-        ) : null}
-        <button
-          type="button"
-          onClick={() => setState("idle")}
-          className="font-label text-xs font-bold uppercase text-lime hover:underline"
-        >
-          Send another →
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <form
-      onSubmit={onSubmit}
-      className="flex h-full flex-col gap-5 rounded-sm border-2 border-outline bg-surface-container p-6 sm:p-8"
-    >
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <label className="block">
-          <span className="mb-2 block font-label text-[11px] uppercase text-lime">Name</span>
-          <input
-            required
-            minLength={2}
-            className={inputCls}
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-            placeholder="Your name"
-          />
-        </label>
-        <label className="block">
-          <span className="mb-2 block font-label text-[11px] uppercase text-lime">Email</span>
-          <input
-            required
-            type="email"
-            className={inputCls}
-            value={form.email}
-            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-            placeholder="you@company.com"
-          />
-        </label>
-      </div>
-      <fieldset>
-        <legend className="mb-2 block font-label text-[11px] uppercase text-lime">Subject</legend>
-        <div className="flex flex-wrap gap-2">
-          {subjects.map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => setForm((f) => ({ ...f, subject: s }))}
-              aria-pressed={form.subject === s}
-              className={`rounded-sm border-2 px-3 py-1.5 font-label text-xs uppercase transition-colors ${
-                form.subject === s
-                  ? "border-lime bg-lime text-ink"
-                  : "border-outline text-paper hover:border-lime"
-              }`}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-      </fieldset>
-      <label className="block flex-1">
-        <span className="mb-2 block font-label text-[11px] uppercase text-lime">Message</span>
-        <textarea
-          required
-          minLength={10}
-          rows={5}
-          className={`${inputCls} h-full min-h-32 resize-none`}
-          value={form.message}
-          onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-          placeholder="What are we building?"
-        />
-      </label>
-      {state === "error" ? (
-        <p className="font-label text-xs uppercase text-destructive">
-          That didn't go through — try again, or email me directly.
-        </p>
-      ) : null}
-      <button
-        type="submit"
-        disabled={state === "sending"}
-        className="inline-flex w-full items-center justify-center rounded-sm border-2 border-lime bg-lime px-6 py-3 font-label text-[13px] font-bold uppercase text-ink transition-colors hover:border-paper hover:bg-paper disabled:opacity-60"
-      >
-        {state === "sending" ? "Sending…" : "Send message →"}
-      </button>
-    </form>
-  );
-}
 
 export function Contact() {
-  const channels = [
-    { icon: Mail, label: profile.email, href: `mailto:${profile.email}` },
-    { icon: Phone, label: profile.phone, href: profile.phoneHref },
-    { icon: Linkedin, label: "LinkedIn", href: profile.linkedin },
-    { icon: Github, label: "GitHub", href: profile.github },
-    { icon: Code2, label: "LeetCode", href: profile.leetcode },
-    { icon: MapPin, label: profile.location },
-  ];
-
   return (
     <>
       <section className="overflow-hidden border-y-2 border-outline bg-ink py-3" aria-hidden="true">
@@ -163,51 +19,72 @@ export function Contact() {
       </section>
 
       <section id="contact" className="mx-auto max-w-[1360px] px-4 py-20 sm:px-8 lg:px-12">
-        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b-2 border-outline pb-6">
-          <div>
-            <Kicker>// Contact</Kicker>
-            <h2 className="section-title font-display uppercase">Get in touch</h2>
-          </div>
-          <span className="font-label text-xs uppercase text-muted-ink">
-            Response time &lt; 24h
-          </span>
-        </Reveal>
+        <Reveal>
+          <div className="relative overflow-hidden rounded-2xl border border-outline bg-surface-container px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
+            {/* soft lime glow */}
+            <div
+              className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-lime/15 blur-3xl"
+              aria-hidden="true"
+            />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <div className="flex h-full flex-col gap-2 rounded-sm border-2 border-outline bg-surface-container p-6 sm:p-8">
-              <h3 className="mb-4 font-display text-3xl uppercase">Direct lines</h3>
-              {channels.map((c) => {
-                const inner = (
-                  <>
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center border-2 border-outline-strong transition-colors group-hover:border-lime group-hover:text-lime">
-                      <c.icon className="h-4 w-4" />
-                    </span>
-                    <span className="break-all font-label text-[13px]">{c.label}</span>
-                  </>
-                );
-                return c.href ? (
+            <div className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <span className="mb-4 block font-label text-xs uppercase text-lime">
+                  // Get in touch
+                </span>
+                <h2 className="section-title mb-5 font-display uppercase text-paper">
+                  Let's build
+                </h2>
+                <p className="mb-8 max-w-lg font-body text-lg leading-relaxed text-muted-ink">
+                  Open to AI and cloud roles, research collabs, internships and anything worth
+                  shipping.
+                </p>
+                <div className="flex flex-wrap gap-3">
                   <a
-                    key={c.label}
-                    href={c.href}
-                    target={c.href.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 border-b border-outline py-3 transition-colors last:border-0 hover:text-lime"
+                    href={`mailto:${profile.email}`}
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-lime bg-lime px-7 py-3 font-label text-[13px] font-bold uppercase text-ink transition-colors hover:border-paper hover:bg-paper"
                   >
-                    {inner}
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    Email me
                   </a>
-                ) : (
-                  <div key={c.label} className="group flex items-center gap-4 py-3">
-                    {inner}
+                  <a
+                    href={profile.phoneHref}
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-outline-strong bg-ink px-7 py-3 font-label text-[13px] font-bold uppercase text-paper transition-colors hover:border-lime hover:text-lime"
+                  >
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    {profile.phone}
+                  </a>
+                </div>
+              </div>
+
+              {/* sticker stack */}
+              <div
+                className="relative hidden justify-center lg:col-span-5 lg:flex"
+                aria-hidden="true"
+              >
+                <div className="relative h-64 w-72">
+                  <div className="absolute inset-0 rotate-6 border-2 border-outline-strong bg-surface-elevated" />
+                  <div className="torn-sticker paper-grain absolute inset-0 -rotate-3 bg-lime p-7 text-ink">
+                    <span className="mb-3 block font-label text-[11px] uppercase opacity-80">
+                      // Status
+                    </span>
+                    <p className="font-display text-4xl uppercase leading-[0.95]">
+                      Replies
+                      <br />
+                      in &lt; 24h
+                    </p>
+                    <span className="mt-4 block font-label text-[11px] uppercase">
+                      {profile.location}
+                    </span>
+                    <Asterisk className="absolute bottom-5 right-5 h-8 w-8" />
                   </div>
-                );
-              })}
+                  <div className="absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 rotate-2 border border-outline/40 bg-tape/90" />
+                  <Sparkle filled className="absolute -right-6 -top-6 h-12 w-12 text-lime" />
+                </div>
+              </div>
             </div>
-          </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-7">
-            <ContactForm />
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </section>
     </>
   );

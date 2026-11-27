@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Github, Trophy, X } from "lucide-react";
+import { Github, Instagram, Linkedin, Plus, Trophy, X } from "lucide-react";
 import { Asterisk, Kicker, Reveal, SectionHeader, Sparkle, Tag } from "./primitives";
 import {
   achievements,
   certifications,
+  club,
   education,
   experience,
   focusAreas,
@@ -330,7 +331,104 @@ function Row({ period, title, body }: { period: string; title: string; body: str
   );
 }
 
+function ClubModal({ onClose }: { onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/90 p-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="club-title"
+    >
+      <motion.div
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-sm border-2 border-lime bg-surface-container p-6 text-paper sm:p-8"
+        initial={{ y: 30, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 30, opacity: 0 }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-6 flex items-center justify-between border-b border-outline pb-4">
+          <span className="font-label text-xs uppercase text-lime">// The club I chair</span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close club details"
+            className="inline-flex items-center gap-1 font-label text-xs uppercase hover:text-lime"
+          >
+            Close <X className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="mb-5 flex flex-wrap items-center gap-5">
+          <div className="flex h-24 w-36 items-center justify-center bg-white p-2">
+            <img
+              src={club.logo}
+              alt="SRM ACM SIGAPP logo"
+              className="h-full w-auto object-contain"
+            />
+          </div>
+          <div>
+            <h3
+              id="club-title"
+              className="font-display text-4xl uppercase leading-none sm:text-5xl"
+            >
+              {club.name}
+            </h3>
+            <p className="mt-1 font-label text-[11px] uppercase text-muted-ink">{club.fullName}</p>
+          </div>
+        </div>
+        <p className="mb-5 font-body text-[15px] leading-relaxed text-paper/90">{club.about}</p>
+        <ul className="mb-6 space-y-3">
+          {club.highlights.map((h) => (
+            <li key={h} className="flex gap-3 font-body text-[15px] leading-relaxed text-muted-ink">
+              <Asterisk className="mt-1 h-3.5 w-3.5 shrink-0 text-lime" />
+              {h}
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-outline pt-4">
+          <span className="-rotate-1 bg-lime px-3 py-1 font-display text-lg uppercase text-ink">
+            {club.motto}
+          </span>
+          <div className="flex items-center gap-3">
+            {[
+              { href: club.linkedin, icon: Linkedin, label: "SRM ACM SIGAPP on LinkedIn" },
+              { href: club.instagram, icon: Instagram, label: "SRM ACM SIGAPP on Instagram" },
+            ].map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                title={s.label}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-sm border-2 border-outline-strong text-paper transition-colors hover:border-lime hover:bg-lime hover:text-ink"
+              >
+                <s.icon className="h-5 w-5" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export function Lab() {
+  const [clubOpen, setClubOpen] = useState(false);
   return (
     <section id="lab" className="torn-edges paper-grain my-8 bg-lime py-24 text-ink">
       <div className={wrap}>
@@ -357,11 +455,51 @@ export function Lab() {
             <h3 className="mb-2 border-b-2 border-ink pb-2 font-display text-[28px] uppercase">
               02 / Leadership
             </h3>
-            <Row period={leadership.period} title={leadership.title} body={leadership.body} />
+            <button
+              type="button"
+              onClick={() => setClubOpen(true)}
+              aria-label={`Chair of ${club.name}: open club details`}
+              className="group relative mt-4 grid w-full grid-cols-[auto_1fr] items-center gap-5 border-2 border-ink bg-paper/40 p-4 text-left transition-all hover:-translate-y-0.5 hover:bg-paper/70 hover:shadow-[6px_6px_0_0_var(--color-ink)]"
+            >
+              <span className="relative -rotate-3 transition-transform group-hover:rotate-0">
+                <span
+                  className="absolute -top-2 left-1/2 z-10 h-4 w-12 -translate-x-1/2 rotate-2 border border-outline/30 bg-tape/90"
+                  aria-hidden="true"
+                />
+                <span className="flex h-20 w-24 items-center justify-center border-2 border-ink bg-white p-1.5 sm:h-24 sm:w-28">
+                  <img
+                    src={club.logo}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-auto object-contain"
+                  />
+                </span>
+              </span>
+              <span className="min-w-0">
+                <span className="mb-1 block font-label text-[12px] font-bold tabular-nums uppercase">
+                  {leadership.period}
+                </span>
+                <span className="block font-body text-lg font-bold uppercase sm:text-[22px]">
+                  {leadership.title}
+                </span>
+                <span className="mt-1 block font-body text-[15px] leading-relaxed opacity-80">
+                  {leadership.body}
+                </span>
+                <span className="mt-3 inline-flex items-center gap-2 font-label text-[11px] font-bold uppercase underline decoration-2 underline-offset-4 group-hover:no-underline">
+                  Tap for club story
+                </span>
+              </span>
+              <span
+                className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-ink text-lime transition-transform group-hover:rotate-90"
+                aria-hidden="true"
+              >
+                <Plus className="h-4 w-4" />
+              </span>
+            </button>
             <div className="mt-6 grid grid-cols-3 gap-4">
               {[
                 ["7", "Domains"],
-                ["100+", "Members"],
+                ["150+", "Members"],
                 ["4+", "Projects mentored"],
               ].map(([v, l]) => (
                 <div key={l} className="border-2 border-ink p-3">
@@ -373,6 +511,9 @@ export function Lab() {
           </Reveal>
         </div>
       </div>
+      <AnimatePresence>
+        {clubOpen ? <ClubModal onClose={() => setClubOpen(false)} /> : null}
+      </AnimatePresence>
     </section>
   );
 }

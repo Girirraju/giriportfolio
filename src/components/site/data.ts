@@ -8,6 +8,7 @@ import awsSaaBadge from "@/assets/badges/aws-solutions-architect.png";
 import awsAiBadge from "@/assets/badges/aws-ai-practitioner.png";
 import awsCloudBadge from "@/assets/badges/aws-cloud-practitioner.png";
 import oracleBadge from "@/assets/badges/oracle-oci.png";
+import clubLogo from "@/assets/logos/acm-sigapp.jpg";
 
 export const profile = {
   firstName: "Giridharan",
@@ -181,7 +182,25 @@ export const education = [
 export const leadership = {
   period: "Jun 2025 — Now",
   title: "Chair — ACM SIGAPP SRM",
-  body: "Lead 7 domains with 100+ members; organized events including an AI Escape Room (100+ participants), mentored 4+ live projects, and was recognized as the Best Technical Team on campus.",
+  body: "Lead 7 domains with 150+ student members; organized events including an AI Escape Room (100+ participants), mentored 4+ live projects, and was recognized as the Best Technical Team on campus.",
+};
+
+export const club = {
+  name: "SRM ACM SIGAPP",
+  fullName: "SRM Student Chapter of ACM SIGAPP",
+  logo: clubLogo,
+  linkedin: "https://www.linkedin.com/company/srm-acm-sigapp/",
+  instagram: "https://www.instagram.com/srmacmsigapp/",
+  motto: "Code. Connect. Conquer.",
+  about:
+    "A student-led chapter of ACM's Special Interest Group on Applied Computing at SRM IST, under the Department of Networking and Communications. Members explore AI, data science, app development, the metaverse and sustainable tech through workshops, hackathons, research and industry-collaborated projects.",
+  highlights: [
+    "Won the Best Technical Club Chapter of 2026 award at SRM.",
+    "Revived a dormant chapter: rebuilt the team, earned recognition from the Dean and secured a dedicated club room.",
+    "Debut event AI Escape Room (Nov 2025): a 2030 AI-lockdown storyline across ciphers, signal reconstruction, OS logs and a DSA-driven final override.",
+    "Metaverse domain shipped Spy-Fiction, a stealth game built from scratch in Unity.",
+    "Brought in sponsors and set up systems that outlast a single event.",
+  ],
 };
 
 export const achievements = [
