@@ -6,43 +6,20 @@ import cover from "@/assets/music/end-of-beginning.jpg";
 const track = {
   title: "End of Beginning",
   artist: "Djo",
-  uri: "spotify:track:3qhlB30KknSejmIvZZLjOD",
+  id: "3qhlB30KknSejmIvZZLjOD",
   url: "https://open.spotify.com/track/3qhlB30KknSejmIvZZLjOD",
 };
 
-/* ---- Minimal typings for Spotify's iFrame API ---- */
-type PlaybackUpdate = { data: { isPaused: boolean; position: number; duration: number } };
-type SpotifyController = {
-  play: () => void;
-  togglePlay: () => void;
-  addListener: (event: string, cb: (e: PlaybackUpdate) => void) => void;
-};
-type SpotifyIFrameAPI = {
-  createController: (
-    el: HTMLElement,
-    opts: { uri: string; width?: string | number; height?: number },
-    cb: (c: SpotifyController) => void,
-  ) => void;
-};
-declare global {
-  interface Window {
-    onSpotifyIframeApiReady?: (api: SpotifyIFrameAPI) => void;
-  }
-}
+/*
+ * Spotify's embed player is driven over postMessage, the same protocol its
+ * iFrame API script uses. Talking to it directly keeps that third-party
+ * script (which relies on eval) off the page, so the CSP can stay strict.
+ */
+const SPOTIFY_ORIGIN = "https://open.spotify.com";
+const EMBED_SRC = `${SPOTIFY_ORIGIN}/embed/track/${track.id}?utm_source=iframe-api`;
 
-let apiPromise: Promise<SpotifyIFrameAPI> | null = null;
-function loadSpotifyApi() {
-  if (!apiPromise) {
-    apiPromise = new Promise((resolve) => {
-      window.onSpotifyIframeApiReady = resolve;
-      const s = document.createElement("script");
-      s.src = "https://open.spotify.com/embed/iframe-api/v1";
-      s.async = true;
-      document.body.appendChild(s);
-    });
-  }
-  return apiPromise;
-}
+type PlaybackState = { isPaused: boolean; position: number; duration: number };
+type EmbedMessage = { type?: string; payload?: Partial<PlaybackState> };
 
 function SpotifyMark({ className }: { className?: string }) {
   return (
@@ -61,30 +38,47 @@ export function NowPlaying() {
   const [opened, setOpened] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState({ position: 0, duration: 0 });
-  const embedRef = useRef<HTMLDivElement>(null);
-  const controllerRef = useRef<SpotifyController | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const readyRef = useRef(false);
+  const queueRef = useRef<string[]>([]);
+
+  const send = (command: string) => {
+    const win = iframeRef.current?.contentWindow;
+    if (!readyRef.current || !win) {
+      queueRef.current.push(command);
+      return;
+    }
+    win.postMessage({ command }, SPOTIFY_ORIGIN);
+  };
 
   useEffect(() => {
-    if (!opened || controllerRef.current || !embedRef.current) return;
-    // Spotify replaces the element it's given with an iframe, so hand it a
-    // child node rather than the React-managed container.
-    const el = document.createElement("div");
-    embedRef.current.appendChild(el);
-    loadSpotifyApi().then((api) => {
-      api.createController(el, { uri: track.uri, width: "100%", height: 80 }, (c) => {
-        controllerRef.current = c;
-        c.addListener("ready", () => c.play());
-        c.addListener("playback_update", (e) => {
-          setPlaying(!e.data.isPaused);
-          setProgress({ position: e.data.position, duration: e.data.duration });
-        });
-      });
-    });
+    if (!opened) return;
+    const onMessage = (e: MessageEvent<EmbedMessage>) => {
+      // Only trust messages from our own Spotify frame.
+      if (e.origin !== SPOTIFY_ORIGIN || e.source !== iframeRef.current?.contentWindow) return;
+      const { type, payload } = e.data ?? {};
+      if (type === "ready") {
+        readyRef.current = true;
+        send("load_complete_ack");
+        const queued = queueRef.current;
+        queueRef.current = [];
+        queued.forEach(send);
+      } else if (type === "playback_update" && payload) {
+        setPlaying(payload.isPaused === false);
+        setProgress({ position: payload.position ?? 0, duration: payload.duration ?? 0 });
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
   }, [opened]);
 
   const onToggle = () => {
-    if (!opened) setOpened(true);
-    else controllerRef.current?.togglePlay();
+    if (!opened) {
+      setOpened(true);
+      queueRef.current.push("play");
+    } else {
+      send("toggle");
+    }
   };
 
   const pct = progress.duration ? (progress.position / progress.duration) * 100 : 0;
@@ -196,11 +190,17 @@ export function NowPlaying() {
 
       {/* Spotify's own player does the audio but stays invisible, so its
           banners ("Get Spotify" etc.) never show on the page. */}
-      <div
-        ref={embedRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-20 overflow-hidden opacity-0"
-      />
+      {opened ? (
+        <iframe
+          ref={iframeRef}
+          src={EMBED_SRC}
+          title={`Spotify player: ${track.title}`}
+          allow="autoplay; encrypted-media"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-20 w-full border-0 opacity-0"
+        />
+      ) : null}
     </div>
   );
 }
