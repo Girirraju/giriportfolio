@@ -1,0 +1,278 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  /* Brand palette */
+  --color-lime: #d4ff1f;
+  --color-lime-dim: #b0d500;
+  --color-ink: #0a0a0a;
+  --color-paper: #f3f0ef;
+  --color-surface: #0a0a0a;
+  --color-surface-container: #161616;
+  --color-surface-elevated: #242424;
+  --color-muted-ink: #adabaa;
+  --color-outline: #313030;
+  --color-outline-strong: #5f5e5e;
+  --color-tape: #e1e5c7;
+
+  /* shadcn/ui compatibility (used by src/components/ui and root error pages) */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Type */
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-body: "Geologica", system-ui, sans-serif;
+  --font-label: "Chivo Mono", ui-monospace, monospace;
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #f3f0ef;
+  --card: #161616;
+  --card-foreground: #f3f0ef;
+  --popover: #161616;
+  --popover-foreground: #f3f0ef;
+  --primary: #d4ff1f;
+  --primary-foreground: #0a0a0a;
+  --secondary: #242424;
+  --secondary-foreground: #f3f0ef;
+  --muted: #1c1b1b;
+  --muted-foreground: #adabaa;
+  --accent: #242424;
+  --accent-foreground: #f3f0ef;
+  --destructive: #ff5a4e;
+  --destructive-foreground: #0a0a0a;
+  --border: #313030;
+  --input: #313030;
+  --ring: #d4ff1f;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: #d4ff1f;
+    color: #0a0a0a;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #313030;
+    border: 2px solid #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d4ff1f;
+  }
+  :focus-visible {
+    outline: 2px solid #d4ff1f;
+    outline-offset: 3px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Texture & shape utilities                                           */
+/* ------------------------------------------------------------------ */
+@utility noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility paper-grain {
+  background-image:
+    radial-gradient(rgba(10, 10, 10, 0.08) 1px, transparent 0),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(10, 10, 10, 0.025) 0px,
+      rgba(10, 10, 10, 0.025) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+  background-size:
+    16px 16px,
+    12px 12px;
+}
+
+@utility torn-edges {
+  clip-path: polygon(
+    0% 18px,
+    3% 4px,
+    6% 16px,
+    9% 2px,
+    13% 15px,
+    17% 5px,
+    21% 18px,
+    25% 3px,
+    29% 14px,
+    33% 6px,
+    37% 19px,
+    41% 2px,
+    45% 15px,
+    49% 4px,
+    53% 17px,
+    57% 3px,
+    61% 16px,
+    65% 6px,
+    69% 18px,
+    73% 2px,
+    77% 15px,
+    81% 5px,
+    85% 18px,
+    89% 3px,
+    93% 14px,
+    97% 5px,
+    100% 17px,
+    100% calc(100% - 16px),
+    97% calc(100% - 4px),
+    93% calc(100% - 17px),
+    89% calc(100% - 3px),
+    85% calc(100% - 15px),
+    81% calc(100% - 6px),
+    77% calc(100% - 18px),
+    73% calc(100% - 2px),
+    69% calc(100% - 14px),
+    65% calc(100% - 5px),
+    61% calc(100% - 18px),
+    57% calc(100% - 3px),
+    53% calc(100% - 16px),
+    49% calc(100% - 4px),
+    45% calc(100% - 18px),
+    41% calc(100% - 2px),
+    37% calc(100% - 15px),
+    33% calc(100% - 6px),
+    29% calc(100% - 17px),
+    25% calc(100% - 3px),
+    21% calc(100% - 15px),
+    17% calc(100% - 5px),
+    13% calc(100% - 18px),
+    9% calc(100% - 3px),
+    6% calc(100% - 16px),
+    3% calc(100% - 4px),
+    0% calc(100% - 15px)
+  );
+}
+
+@utility torn-sticker {
+  clip-path: polygon(
+    0% 6px,
+    4% 0%,
+    9% 5px,
+    15% 1px,
+    21% 6px,
+    28% 0%,
+    35% 5px,
+    42% 1px,
+    50% 6px,
+    58% 0%,
+    66% 5px,
+    74% 1px,
+    82% 6px,
+    90% 0%,
+    96% 5px,
+    100% 2px,
+    99% 94%,
+    95% 100%,
+    89% 95%,
+    82% 99%,
+    75% 94%,
+    67% 100%,
+    59% 95%,
+    51% 99%,
+    43% 94%,
+    35% 100%,
+    27% 95%,
+    19% 99%,
+    11% 94%,
+    4% 100%,
+    0% 95%
+  );
+}
+
+@utility hero-title {
+  font-size: clamp(4.25rem, 15vw, 12.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+
+@utility section-title {
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  line-height: 0.95;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+@utility marquee-track-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-slow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
