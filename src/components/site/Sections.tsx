@@ -8,7 +8,6 @@ import {
   club,
   education,
   experience,
-  focusAreas,
   leadership,
   projects,
   skillGroups,
@@ -17,40 +16,6 @@ import {
 } from "./data";
 
 const wrap = "mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12";
-
-/* ------------------------------------------------------------------ */
-export function WhatIDo() {
-  return (
-    <section className={`${wrap} py-20`}>
-      <SectionHeader
-        kicker="// Capabilities"
-        title="What I do"
-        aside="Three disciplines, one loop: model the problem, deploy it on cloud, and test it until it holds up."
-      />
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {focusAreas.map((f, i) => (
-          <Reveal key={f.tag} delay={i * 0.08} className="h-full">
-            <article className="group flex h-full flex-col gap-6 rounded-sm border-2 border-outline bg-surface-container p-6 transition-colors duration-200 hover:border-lime">
-              <header className="flex items-center justify-between">
-                <span className="rounded-full border border-lime bg-ink px-4 py-1 font-label text-xs uppercase text-lime">
-                  {f.tag}
-                </span>
-                <span className="font-label text-[11px] tabular-nums text-muted-ink">0{i + 1}</span>
-              </header>
-              <span className="font-display text-[96px] leading-none text-outline transition-colors duration-200 group-hover:text-lime">
-                0{i + 1}
-              </span>
-              <div>
-                <h3 className="mb-2 font-body text-[22px] font-bold">{f.title}</h3>
-                <p className="font-body text-[15px] leading-relaxed text-muted-ink">{f.body}</p>
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {

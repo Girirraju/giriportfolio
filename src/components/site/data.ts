@@ -24,32 +24,12 @@ export const profile = {
   github: "https://github.com/Girirraju",
   leetcode: "https://leetcode.com/u/girirraju",
   status: "Open to roles · 2027 grad",
-  manifesto:
-    "I build AI systems that leave the notebook — legal intelligence, maritime routing, video generation — and run them on real cloud.",
 };
 
 export const stats = [
   { value: "2", label: "AI Internships" },
   { value: "4", label: "Hackathon Podiums" },
   { value: "4", label: "Cloud Certs" },
-];
-
-export const focusAreas = [
-  {
-    tag: "AI / ML",
-    title: "Applied Intelligence",
-    body: "Legal-BERT classifiers, conservative RL routing, multi-agent orchestration with LangGraph and Hugging Face models.",
-  },
-  {
-    tag: "CLOUD",
-    title: "Cloud & Data",
-    body: "AWS pipelines across EC2, S3, Redshift, API Gateway and SageMaker — migrating, cleaning and serving data at scale.",
-  },
-  {
-    tag: "PRODUCT",
-    title: "Full-Stack Shipping",
-    body: "FastAPI and Flask backends, Next.js and React frontends, plus the testing discipline to keep them reliable.",
-  },
 ];
 
 export const experience = [

@@ -267,9 +267,67 @@
   animation: marquee-scroll 40s linear infinite;
 }
 
+/* ---------- Now playing widget ---------- */
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes note-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 20px), -70px) rotate(20deg);
+  }
+}
+
+@utility vinyl {
+  background:
+    radial-gradient(circle, transparent 31%, #0a0a0a 32%),
+    repeating-radial-gradient(circle, #111 0 2px, #1c1c1c 3px 4px);
+  animation: vinyl-spin 2.4s linear infinite;
+  animation-play-state: paused;
+}
+
+@utility eq-bar {
+  transform-origin: bottom;
+  animation: eq-bounce 0.9s ease-in-out infinite;
+  animation-play-state: paused;
+  transform: scaleY(0.25);
+}
+
+@utility music-note {
+  animation: note-float 2.6s ease-out infinite;
+}
+
+.is-playing .vinyl,
+.is-playing .eq-bar {
+  animation-play-state: running;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
-  .marquee-track-slow {
+  .marquee-track-slow,
+  .vinyl,
+  .eq-bar,
+  .music-note {
     animation: none;
   }
   html {

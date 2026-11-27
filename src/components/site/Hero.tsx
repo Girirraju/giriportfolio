@@ -3,6 +3,7 @@ import { Github, Linkedin, Mail } from "lucide-react";
 import { Asterisk, Marquee, Sparkle } from "./primitives";
 import { profile, stats } from "./data";
 import portrait from "@/assets/giridharan.jpg";
+import { NowPlaying } from "./NowPlaying";
 
 export function Hero() {
   return (
@@ -54,13 +55,8 @@ export function Hero() {
                 className="absolute -top-3 left-10 z-20 h-6 w-24 rotate-2 border border-outline/40 bg-tape/90"
                 aria-hidden="true"
               />
-              <div className="torn-sticker paper-grain bg-lime p-8 text-ink">
-                <span className="mb-2 block font-label text-[11px] uppercase opacity-80">
-                  // Manifesto — B.Tech CSE (Cloud), SRM IST
-                </span>
-                <p className="font-display text-2xl uppercase leading-tight sm:text-[28px]">
-                  {profile.manifesto}
-                </p>
+              <div className="torn-sticker paper-grain bg-lime px-6 py-8 text-ink sm:px-8">
+                <NowPlaying />
               </div>
             </motion.div>
 

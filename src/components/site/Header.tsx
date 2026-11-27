@@ -3,10 +3,10 @@ import { Download, Menu, X } from "lucide-react";
 import { profile } from "./data";
 
 const links = [
+  { href: "#skills", label: "Skills" },
+  { href: "#lab", label: "Lab" },
   { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
-  { href: "#lab", label: "Lab" },
-  { href: "#skills", label: "Skills" },
   { href: "#wins", label: "Wins" },
   { href: "#contact", label: "Contact" },
 ];
