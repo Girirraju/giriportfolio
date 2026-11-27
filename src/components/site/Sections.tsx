@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Github, Trophy, X } from "lucide-react";
+import { Github, Linkedin, Trophy, X } from "lucide-react";
 import { Asterisk, Kicker, Reveal, SectionHeader, Sparkle, Tag } from "./primitives";
 import {
   achievements,
   certifications,
+  club,
   education,
   experience,
   focusAreas,
@@ -361,7 +362,7 @@ export function Lab() {
             <div className="mt-6 grid grid-cols-3 gap-4">
               {[
                 ["7", "Domains"],
-                ["100+", "Members"],
+                ["150+", "Members"],
                 ["4+", "Projects mentored"],
               ].map(([v, l]) => (
                 <div key={l} className="border-2 border-ink p-3">
@@ -372,6 +373,56 @@ export function Lab() {
             </div>
           </Reveal>
         </div>
+
+        <Reveal className="mt-12">
+          <article className="grid grid-cols-1 gap-8 border-2 border-ink bg-ink p-6 text-paper sm:p-8 lg:grid-cols-12">
+            <div className="flex flex-col gap-5 lg:col-span-4">
+              <div className="flex h-36 items-center justify-center bg-white p-4">
+                <img
+                  src={club.logo}
+                  alt="SRM ACM SIGAPP logo"
+                  loading="lazy"
+                  className="h-full w-auto object-contain"
+                />
+              </div>
+              <div>
+                <span className="font-label text-[11px] uppercase text-lime">
+                  // The club I chair
+                </span>
+                <h3 className="font-display text-4xl uppercase leading-none">{club.name}</h3>
+                <p className="mt-1 font-label text-[11px] uppercase text-muted-ink">
+                  {club.fullName}
+                </p>
+              </div>
+              <p className="inline-block w-fit -rotate-1 bg-lime px-3 py-1 font-display text-xl uppercase text-ink">
+                {club.motto}
+              </p>
+              <a
+                href={club.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2 border-2 border-outline-strong px-4 py-2 font-label text-[12px] font-bold uppercase transition-colors hover:border-lime hover:text-lime"
+              >
+                <Linkedin className="h-4 w-4" aria-hidden="true" />
+                Club on LinkedIn
+              </a>
+            </div>
+            <div className="flex flex-col gap-5 lg:col-span-8">
+              <p className="font-body text-[16px] leading-relaxed text-paper/90">{club.about}</p>
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {club.highlights.map((h) => (
+                  <li
+                    key={h}
+                    className="flex gap-3 border border-outline bg-surface-container p-4 font-body text-[14px] leading-relaxed text-paper/85"
+                  >
+                    <Sparkle filled className="mt-1 h-3 w-3 shrink-0 text-lime" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        </Reveal>
       </div>
     </section>
   );
