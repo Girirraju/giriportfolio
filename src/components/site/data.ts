@@ -4,6 +4,7 @@ import atribsLogo from "@/assets/logos/atribs.jpg";
 import crimeTracerShot from "@/assets/projects/crime-tracer.jpg";
 import gubernatorShot from "@/assets/projects/gubernator.jpg";
 import aiVideoShot from "@/assets/projects/ai-video-generator.jpg";
+import lexIntellectShot from "@/assets/projects/lex-intellect.jpg";
 import awsSaaBadge from "@/assets/badges/aws-solutions-architect.png";
 import awsAiBadge from "@/assets/badges/aws-ai-practitioner.png";
 import awsCloudBadge from "@/assets/badges/aws-cloud-practitioner.png";
@@ -23,7 +24,6 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/giridharan-r-971137256",
   github: "https://github.com/Girirraju",
   leetcode: "https://leetcode.com/u/girirraju",
-  status: "Open to roles · 2027 grad",
 };
 
 export const stats = [
@@ -142,6 +142,8 @@ export const projects: Project[] = [
       "Built as a three-person team project.",
     ],
     stack: ["Flask", "Legal-BERT", "BART", "FAISS + BM25", "Next.js", "NextAuth"],
+    image: lexIntellectShot,
+    imageCaption: "Contracts · Disputes · Case law",
     github: "https://github.com/Girirraju/LexIntellect",
   },
 ];

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { Asterisk, Marquee, Sparkle } from "./primitives";
-import { profile, stats } from "./data";
+import { certifications, profile, stats } from "./data";
 import portrait from "@/assets/giridharan.jpg";
 import { NowPlaying } from "./NowPlaying";
 
@@ -15,13 +15,6 @@ export function Hero() {
         <Sparkle className="pointer-events-none absolute right-12 top-10 hidden h-10 w-10 text-lime lg:block" />
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex items-center gap-2 rounded-full bg-lime px-4 py-1 font-label text-xs font-medium uppercase text-ink">
-            <span
-              className="inline-block h-2 w-2 animate-pulse rounded-full bg-ink"
-              aria-hidden="true"
-            />
-            {profile.status}
-          </div>
           <span className="font-label text-xs uppercase text-muted-ink">
             {profile.location} // {profile.coords}
           </span>
@@ -151,7 +144,7 @@ export function Hero() {
         <div className="paper-grain -rotate-1 scale-x-105 border-y-2 border-ink bg-lime py-4 text-ink">
           <Marquee
             className="font-display text-3xl uppercase tracking-wider sm:text-4xl"
-            text="Machine Learning ✦ Multi-Agent Systems ✦ AWS Cloud ✦ LLMs ✦ Reinforcement Learning ✦ FastAPI ✦"
+            text={certifications.map((c) => `${c.name} ✦ `).join("")}
           />
         </div>
       </section>

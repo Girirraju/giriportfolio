@@ -1,6 +1,8 @@
 import { Code2, Github, Linkedin, Mail, Phone } from "lucide-react";
-import { Asterisk, Marquee, Reveal, Sparkle } from "./primitives";
+import { motion } from "framer-motion";
+import { Marquee, Reveal } from "./primitives";
 import { profile } from "./data";
+import catWallet from "@/assets/cat-wallet.png";
 
 export function Contact() {
   return (
@@ -57,30 +59,21 @@ export function Contact() {
                 </div>
               </div>
 
-              {/* sticker stack */}
-              <div
-                className="relative hidden justify-center lg:col-span-5 lg:flex"
-                aria-hidden="true"
-              >
-                <div className="relative h-64 w-72">
-                  <div className="absolute inset-0 rotate-6 border-2 border-outline-strong bg-surface-elevated" />
-                  <div className="torn-sticker paper-grain absolute inset-0 -rotate-3 bg-lime p-7 text-ink">
-                    <span className="mb-3 block font-label text-[11px] uppercase opacity-80">
-                      // Status
-                    </span>
-                    <p className="font-display text-4xl uppercase leading-[0.95]">
-                      Replies
-                      <br />
-                      in &lt; 24h
-                    </p>
-                    <span className="mt-4 block font-label text-[11px] uppercase">
-                      {profile.location}
-                    </span>
-                    <Asterisk className="absolute bottom-5 right-5 h-8 w-8" />
-                  </div>
-                  <div className="absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 rotate-2 border border-outline/40 bg-tape/90" />
-                  <Sparkle filled className="absolute -right-6 -top-6 h-12 w-12 text-lime" />
-                </div>
+              {/* the cat — sits on the card's bottom edge */}
+              <div className="relative -mb-12 flex justify-center self-end sm:-mb-16 lg:col-span-5">
+                <motion.img
+                  src={catWallet}
+                  alt="A cat holding out an empty wallet"
+                  width={603}
+                  height={871}
+                  loading="lazy"
+                  className="relative h-60 w-auto origin-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)] sm:h-72 lg:h-80"
+                  initial={{ y: 40, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true }}
+                  whileHover={{ rotate: -3, scale: 1.03 }}
+                  transition={{ type: "spring", stiffness: 140, damping: 14 }}
+                />
               </div>
             </div>
           </div>
